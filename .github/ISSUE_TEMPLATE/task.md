@@ -4,6 +4,8 @@ about: Một việc cần làm
 labels: ''
 ---
 
+### Mô tả
+
 **Chức năng hoặc phần nào của Remi:**
 
 **Mục rubric (nếu có):**
@@ -16,7 +18,7 @@ labels: ''
 
 -
 
-### Tiêu chí nghiệm thu
+### Tiêu chí hoàn thành
 
 - [ ]
 - [ ]
