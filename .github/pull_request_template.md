@@ -1,6 +1,12 @@
-## Việc này làm gì
+## Closes #
 
-Closes #<!-- số issue, bắt buộc; CI sẽ báo lỗi nếu thiếu -->
+Closes #<số-issue>
+
+## Đã làm gì
+
+<!-- Liệt kê từng thay đổi chính, nêu tệp hoặc phần giao diện bị ảnh hưởng và lý do thực hiện. -->
+
+-
 
 ## Cách kiểm tra
 
@@ -20,4 +26,5 @@ Chỗ nào bạn chưa chắc, chỗ nào chưa kiểm tra được (ví dụ ch
 
 ## Người duyệt
 
+@Kaiser-2504
 - [ ] Đã có ít nhất 1 thành viên khác duyệt và chạy thử
