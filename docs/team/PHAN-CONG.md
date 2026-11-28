@@ -1,3 +1,4 @@
+> Ghi chú: mã nguồn `remi-db/` và `remi-next/` đã được gỡ khỏi `main` ở PR #69 vì còn dùng bảng gộp `remi.states` đã bị xoá. Xem tag `archive/remi-legacy-before-3a` để lấy lại.
 # Phân vai và trách nhiệm nhóm 2 (Basic 2)
 
 Thống nhất qua trao đổi trong nhóm, tổng hợp ở [biên bản](bien-ban/2026-11-26-chot-ke-hoach-cuoi.md). Người ghi: Nguyễn Quang Thông.
