@@ -4,6 +4,8 @@ Closes #<số-issue>
 
 ## Đã làm gì
 
+<!-- Liệt kê từng thay đổi chính, nêu tệp hoặc phần giao diện bị ảnh hưởng và lý do thực hiện. -->
+
 -
 
 ## Cách kiểm tra
