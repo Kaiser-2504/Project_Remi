@@ -17,4 +17,4 @@ Closes #<số-issue>
 
 ## Người duyệt
 
-@username
+@Kaiser-2504
