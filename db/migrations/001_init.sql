@@ -31,11 +31,11 @@ create table if not exists remi.sessions (
 create index if not exists sessions_user_idx on remi.sessions (user_id);
 create index if not exists sessions_expires_idx on remi.sessions (expires_at);
 
--- 3. Trạng thái của mỗi người (một dòng/người), có phiên bản cho khoá lạc quan
-create table if not exists remi.states (
+-- 3. Phiên bản đồng bộ; dữ liệu ứng dụng nằm trong các bảng miền ở migration 004.
+create table if not exists remi.state_versions (
   user_id    uuid primary key references remi.users(id) on delete cascade,
-  version    integer not null default 0,
-  data       jsonb not null default '{}'::jsonb,
+  version    integer not null default 1 check (version > 0),
+  sync_meta  jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 
@@ -84,7 +84,7 @@ create table if not exists remi.rate_limits (
 -- 8. Bật RLS trên MỌI bảng (không policy = chặn mọi truy cập qua API) -----
 alter table remi.users       enable row level security;
 alter table remi.sessions    enable row level security;
-alter table remi.states      enable row level security;
+alter table remi.state_versions enable row level security;
 alter table remi.push_subs   enable row level security;
 alter table remi.reminders   enable row level security;
 alter table remi.ai_usage    enable row level security;

@@ -1,7 +1,7 @@
 -- Remi — migration 004: tách dữ liệu ứng dụng thành các bảng riêng có quan hệ.
 --
--- Ứng dụng vẫn đồng bộ bằng một tài liệu JSON trong remi.states.data (gộp ngoại tuyến, khoá lạc quan),
--- nhưng mỗi lần tài liệu được ghi, trigger dưới đây tách nó ra các bảng:
+-- Các bảng miền của ứng dụng. Hàm remi.sync_state chỉ còn là bộ chuyển đổi
+-- một lần cho migration 005; ứng dụng không gọi hàm này và không dùng trigger.
 --   tasks ─< task_items          việc và danh sách cần chuẩn bị / đi chợ
 --   habits ─< habit_logs         thói quen và số lần làm mỗi ngày
 --   day_notes                    ghi chú theo ngày
@@ -137,7 +137,7 @@ language sql immutable set search_path = '' as $$
   select case when remi.try_int(v) is null then null else least(greatest(remi.try_int(v), lo), hi) end
 $$;
 
--- ---------------------------------------------------------------- tách tài liệu ra bảng
+-- ---------------------------------------------------------------- bộ chuyển đổi một lần cho migration 005
 create or replace function remi.sync_state(p_user uuid, d jsonb) returns void
 language plpgsql security invoker set search_path = '' as $$
 declare
@@ -245,24 +245,6 @@ begin
   end if;
 end $$;
 
--- ---------------------------------------------------------------- trigger
--- Lỗi khi tách bảng KHÔNG được làm hỏng lần lưu của người dùng: bắt lỗi, ghi cảnh báo, giữ tài liệu JSON.
-create or replace function remi.states_sync_trigger() returns trigger
-language plpgsql security invoker set search_path = '' as $$
-begin
-  begin
-    perform remi.sync_state(new.user_id, new.data);
-  exception when others then
-    raise warning 'remi.sync_state lỗi cho %: %', new.user_id, sqlerrm;
-  end;
-  return new;
-end $$;
-
-drop trigger if exists states_sync on remi.states;
-create trigger states_sync
-  after insert or update of data on remi.states
-  for each row execute function remi.states_sync_trigger();
-
 -- ---------------------------------------------------------------- bảo mật
 alter table remi.tasks        enable row level security;
 alter table remi.task_items   enable row level security;
@@ -276,6 +258,3 @@ alter table remi.meal_plans   enable row level security;
 revoke all on remi.tasks, remi.task_items, remi.habits, remi.habit_logs, remi.day_notes,
               remi.pantry_items, remi.recipes, remi.recipe_items, remi.meal_plans from anon, authenticated;
 revoke all on function remi.sync_state(uuid, jsonb) from public, anon, authenticated;
-
--- ---------------------------------------------------------------- dữ liệu sẵn có
-select remi.sync_state(user_id, data) from remi.states;

@@ -3,8 +3,8 @@
 | Đường dẫn | Loại | Dữ liệu | Code |
 |---|---|---|---|
 | `/` | Ứng dụng chính (PWA, trang tĩnh) | `GET/PUT /api/state` | `web/` → `public/` |
-| `/lich?thang=YYYY-MM` | Trang Next.js, render ở máy chủ | Đọc `remi.states` của người đang đăng nhập, dựng lịch tháng (việc, việc lặp, ghi chú ngày) | `app/lich/page.js`, `lib/pages.js` |
-| `/thong-ke?n=7\|30` | Trang Next.js, render ở máy chủ | Đọc `remi.states`, tính tỉ lệ hoàn thành, nước uống, chuỗi ngày, huy hiệu | `app/thong-ke/page.js`, `lib/pages.js` |
+| `/lich?thang=YYYY-MM` | Trang Next.js, render ở máy chủ | Đọc bảng việc, ghi chú và dữ liệu liên quan qua repo của người đăng nhập | `app/lich/page.js`, `lib/pages.js` |
+| `/thong-ke?n=7\|30` | Trang Next.js, render ở máy chủ | Đọc bảng thói quen, nhật ký và việc qua repo để tính thống kê | `app/thong-ke/page.js`, `lib/pages.js` |
 | `/gioi-thieu` | Trang Next.js, render ở máy chủ | Không | `app/gioi-thieu/page.js` |
 | `/lien-he` | Trang Next.js + form | Ghi vào bảng `remi.contact_messages` qua `POST /api/contact` | `app/lien-he/page.js`, `web/js/lien-he.js` |
 
@@ -15,7 +15,7 @@ Trình duyệt ── GET /lich?thang=2026-11 (cookie remi_session)
    │
 Next.js (app/lich/page.js, chạy ở máy chủ)
    ├─ cookies() → lib/pages.userFromCookie → remi.sessions  (ai đang đăng nhập)
-   ├─ lib/pages.loadState → remi.states                    (dữ liệu của người đó)
+   ├─ lib/pages.loadState → các bảng miền chuẩn hoá qua repo
    └─ lib/pages.calendarMonth → HTML trả về trình duyệt
 ```
 

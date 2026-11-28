@@ -66,7 +66,9 @@ Mỗi trường sai trả mã riêng (như bảng) để app hiển thị đúng
 
 ## Dữ liệu: `/api/state`
 
-Toàn bộ dữ liệu của một người dùng (việc, thói quen, ghi chú…) là **một tài liệu JSON có phiên bản**.
+Client đồng bộ một snapshot JSON có phiên bản để hỗ trợ offline và gộp dữ liệu.
+Máy chủ không lưu snapshot này: repo chuyển nó thành các bảng quan hệ chuẩn hoá;
+`state_versions` chỉ giữ version và metadata gộp.
 
 ### `GET /api/state`
 
