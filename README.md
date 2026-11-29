@@ -42,6 +42,8 @@ npm run dev            # mở http://localhost:3000
 
 ## Kiểm thử
 
+**Bằng chứng test và responsive:** [Bảng test thủ công và ảnh 3 cỡ màn hình (điện thoại, tablet, máy tính)](docs/TEST-THU-CONG.md). Các bằng chứng khác: [Lighthouse](docs/lighthouse/README.md) · [Theo dõi và ghi lỗi](docs/THEO-DOI.md) · [Góp ý chéo](docs/GOP-Y.md).
+
 ```bash
 npm test               # bài test cho máy chủ và bộ tính định lượng, không cần mạng
 npm run test:e2e       # trình duyệt thật + máy chủ thật + "Anthropic" giả (cần puppeteer)
