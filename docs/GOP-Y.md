@@ -11,6 +11,15 @@ Theo dõi ở issue [#31](https://github.com/Kaiser-2504/Project_Remi/issues/31)
 | CaRảnh | [letuanlocc/basic_web](https://github.com/letuanlocc/basic_web) | [#112](https://github.com/letuanlocc/basic_web/issues/112) (UI/UX dùng thử) | @quangthong3005-ai | 29/11/2026 | Trang chủ hiện "0 việc" khi đang tải; ảnh đại diện thẻ việc chỉ hiện "["; "Địa điểm —" ở việc Online; nút ứng tuyển nằm cuối trang chi tiết; ô nhập lại mật khẩu trông như đã điền sẵn |
 | NutriVN | [Tl4826/Myproject](https://github.com/Tl4826/Myproject) | [#100](https://github.com/Tl4826/Myproject/issues/100) (UI/UX dùng thử) | @quangthong3005-ai | 29/11/2026 | Link Vercel cũ trả 404; header rớt dòng trên điện thoại; icon emoji; chữ gợi ý khó đọc; dòng chữ về cấu hình OAuth; trang Liên hệ chưa có form gửi thật |
 
+### Bảng 5a-2: Trao đổi hai chiều với nhóm bạn (29/11/2026)
+
+Hai nhóm đã trả lời góp ý UI/UX của nhóm 2. Nhóm 2 mở lại bản chạy thật, đối chiếu từng mục và phản hồi lại trên chính issue đó (chỉ kiểm tra các trang công khai trên điện thoại).
+
+| Nhóm | Issue | Nhóm bạn trả lời | Nhóm 2 đối chiếu bản chạy thật | Còn lại |
+|---|---|---|---|---|
+| CaRảnh | [#112](https://github.com/letuanlocc/basic_web/issues/112) | Xác nhận 3 mục sẽ sửa (trạng thái tải, "Làm việc từ xa", placeholder nhập lại mật khẩu); giải thích "Xem công việc" và "Việc làm mới nhất" cùng một nguồn dữ liệu; sửa trong [#115](https://github.com/letuanlocc/basic_web/pull/115) | Ảnh đại diện hiện "S" thay vì "["; "Địa điểm" hiện "Làm việc từ xa" | Ô nhập lại mật khẩu ở `/register` vẫn là "••••••••"; chưa bắt được dòng "Đang tải việc làm…" vì dữ liệu về rất nhanh. Đã nhắn lại nhóm kiểm tra |
+| NutriVN | [#100](https://github.com/Tl4826/Myproject/issues/100) | Chấp nhận 6/6 mục; đã sửa header, icon SVG, tương phản, bỏ dòng OAuth, đổi thông tin liên hệ; form gửi email trực tiếp để ngoài phạm vi bản nộp | Trang Liên hệ không còn emoji, dòng OAuth, số Zalo/Facebook cá nhân; header một hàng ở 601px | Chưa đo lại header ở 375px và độ tương phản chữ gợi ý (tin theo bài kiểm thử tự động của nhóm) |
+
 ### Bảng 5b: Tiếp nhận và xử lý góp ý UI/UX từ nhóm bạn (Issue #55)
 
 | STT | Nội dung góp ý từ nhóm bạn | Quyết định | Lý do / Hướng xử lý | Tình trạng |
