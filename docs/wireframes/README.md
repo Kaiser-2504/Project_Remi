@@ -16,6 +16,13 @@ Số màu cam trên hình ứng với *Ghi chú hành vi* bên cạnh.
 
 Các trang Next.js (`/lich`, `/gioi-thieu`, `/lien-he`) dùng thanh điều hướng ngang ở trên cùng (Ứng dụng, Lịch, Thống kê, Giới thiệu, Liên hệ), một cột nội dung và chân trang có liên kết Góp ý, giống bản chạy thật. Trên điện thoại thanh này xuống dòng và không có thanh tab dưới. Thanh bên (máy tính) và thanh tab dưới (điện thoại) chỉ còn ở ứng dụng chính `/`.
 
+## Duyệt wireframe
+
+- 26/11/2026: cả nhóm duyệt 5 màn chính ở issue [#22](https://github.com/Kaiser-2504/Project_Remi/issues/22), mỗi màn một người, comment theo mẫu (Màn, Khớp với app hiện tại, Nên sửa hoặc thêm, Đồng ý chốt).
+- Góp ý ở #22 rằng app mặc định xem theo tháng dẫn tới wireframe **Lịch tháng**; Giới thiệu và Liên hệ cũng được vẽ sau đợt duyệt đó (PR #75).
+- 29/11/2026: Lịch tháng, Giới thiệu, Liên hệ được vẽ lại theo thanh điều hướng thật của app (PR #97, có người duyệt khác tác giả approve).
+- Chưa có comment duyệt riêng cho ba màn mới ở #22; đã đăng yêu cầu duyệt ở đó ngày 29/11/2026.
+
 ## Công cụ vẽ
 
 Wireframe vẽ bằng mã: script Python `make_wireframes.py` sinh ra file SVG, không dùng Figma hay Adobe XD. Ưu điểm: sửa được qua PR như mã nguồn, xem lịch sử thay đổi trên GitHub. File gốc chính là script này.
