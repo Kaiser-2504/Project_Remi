@@ -26,23 +26,22 @@ Mở http://localhost:3000. Chưa có `ANTHROPIC_API_KEY` thì câu nói chưa �
 
 Ba bộ test trình duyệt dùng Chrome do puppeteer tải về. Có sẵn Chrome thì đặt `CHROME_PATH` trỏ tới nó.
 
-## Quy trình mỗi việc
+## Quy trình làm việc
 
 Kế hoạch và danh sách việc: [docs/KE-HOACH.md](docs/KE-HOACH.md). Phân vai: [docs/team/PHAN-CONG.md](docs/team/PHAN-CONG.md).
 
 1. **Có issue trước khi làm.** Mỗi việc là một issue có người phụ trách và milestone. Chưa có thì tạo theo mẫu *Việc cần làm*.
 2. Kéo thẻ sang *Đang làm* trên bảng GitHub Projects.
-3. Tách nhánh từ `main`, đặt tên `<mã việc>-<mô tả ngắn>`, ví dụ `T5-tailwind`.
-4. **Commit nhỏ, mỗi commit một ý**, theo Conventional Commits và ghi số issue:
+3. Tạo nhánh riêng từ `main` mới nhất theo dạng `<loại>/<số-issue>-<mô-tả-ngắn>`, ví dụ `docs/64-quy-trinh-lam-viec`.
+4. **Mỗi commit chỉ làm một việc.** Dùng Conventional Commits, mô tả ngắn bằng tiếng Việt và đặt số issue ở cuối:
    ```
-   feat(lich): kéo thả việc sang ngày khác (#23)
-   fix(bep): gộp nguyên liệu trùng tên (#24)
-   docs(wireframe): thêm màn Thống kê (#2)
+   <loại>(<phạm-vi>): <mô-tả-ngắn-bằng-tiếng-Việt> (#<số-issue>)
+   docs(contributing): mô tả quy trình làm việc (#64)
    ```
-   Loại: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`.
-5. Mở pull request theo mẫu. Tiêu đề cũng theo dạng trên, thân PR có dòng `Closes #23`. **CI kiểm tra hai điều này** (`.github/workflows/pr-check.yml`).
-6. **Ít nhất một người khác duyệt** (nhánh `main` được bảo vệ). Người duyệt chạy thử thật phần giao diện và để lại nhận xét, không duyệt trong vài phút cho xong.
-7. CI xanh và đã được duyệt thì gộp kiểu squash. Issue tự đóng nhờ `Closes #n`.
+   Loại được dùng: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`.
+5. Mở pull request theo mẫu. Phần mô tả phải có `Closes #<số-issue>`, các việc đã làm, cách kiểm tra và người được yêu cầu duyệt.
+6. **Phải có ít nhất một thành viên khác duyệt trước khi gộp.** Không tự duyệt pull request của mình; người duyệt chạy thử phần giao diện khi phù hợp và để lại nhận xét.
+7. Chỉ gộp khi CI xanh và đã có duyệt; dùng kiểu squash. Issue tự đóng nhờ `Closes #n`.
 
 ### Bật bảo vệ nhánh (trưởng nhóm làm một lần)
 
