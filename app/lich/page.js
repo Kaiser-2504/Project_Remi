@@ -20,6 +20,8 @@ export default async function LichPage({ searchParams }) {
   const state = await pages.loadState(repo, user.id);
   const cal = pages.calendarMonth(state, pages.parseMonth(sp?.thang, today), today);
 
+  const agenda = pages.agendaDays(cal);
+
   return (
     <Page active="/lich">
       <div className={PAGE_HEAD}>
@@ -42,7 +44,11 @@ export default async function LichPage({ searchParams }) {
           <div className="grid grid-cols-7" role="row" key={i}>
             {week.map((d) => (
               <div key={d.key} role="cell" className={`flex min-h-24 min-w-0 flex-col gap-[3px] border-b border-r border-line p-1.5 last:border-r-0 max-sm:min-h-16 max-sm:p-1 ${d.inMonth ? '' : 'bg-bg text-muted'}`}>
-                <span className={`text-[13px] font-semibold ${d.isToday ? 'inline-flex size-6 items-center justify-center rounded-full bg-accent text-white' : ''}`}>{d.day}</span>
+                <span className={`text-[13px] font-semibold ${d.isToday ? 'inline-flex size-6 items-center justify-center rounded-full bg-accent text-white' : ''}`}>
+                  {pages.hasAgenda(d)
+                    ? <a className="max-sm:inline-flex max-sm:min-h-6 max-sm:min-w-6 max-sm:items-center max-sm:justify-center sm:pointer-events-none sm:no-underline sm:text-inherit" href={`#${pages.dayAnchor(d.key)}`} aria-label={pages.dayLabel(d)}>{d.day}</a>
+                    : d.day}
+                </span>
                 {d.tasks.slice(0, 3).map((t, j) => (
                   <span key={j} className={`${CHIP} bg-ai-soft text-ai-text ${t.done ? 'line-through opacity-[.65]' : ''} ${t.projected ? 'italic' : ''}`} title={t.title}>
                     {t.time} {t.emoji} {t.title}
@@ -58,9 +64,10 @@ export default async function LichPage({ searchParams }) {
 
       {/* Điện thoại: ô lịch quá hẹp, liệt kê việc theo ngày bên dưới */}
       <section className="mt-4 sm:hidden" aria-label="Việc trong tháng">
-        {cal.weeks.flat().filter((d) => d.inMonth && (d.tasks.length || d.note)).map((d) => (
+        {agenda.length === 0 && <p className="my-3.5 text-muted">Tháng này chưa có việc hay ghi chú nào. Thêm việc ở <a href="/">trang chính</a>, việc sẽ hiện ở đây.</p>}
+        {agenda.map((d) => (
           <div key={d.key}>
-            <h2 className="mb-1.5 mt-3.5 text-[16px] font-bold">{d.isToday ? 'Hôm nay, ' : ''}{pages.WD[new Date(d.key + 'T00:00:00').getDay()]} {d.day}/{d.key.slice(5, 7)}</h2>
+            <h2 id={pages.dayAnchor(d.key)} tabIndex={-1} className="mb-1.5 mt-3.5 scroll-mt-20 text-[16px] font-bold">{d.isToday ? 'Hôm nay, ' : ''}{pages.WD[new Date(d.key + 'T00:00:00').getDay()]} {d.day}/{d.key.slice(5, 7)}</h2>
             <ul>
               {d.tasks.map((t, j) => <li key={j} className={`${AGENDA_ITEM} ${t.done ? MUTED : ''}`}><time className="min-w-11 text-muted">{t.time}</time><span>{t.emoji} {t.title}</span></li>)}
               {d.note && <li className={AGENDA_ITEM}><time className="min-w-11 text-muted">📝</time><span>{d.note}</span></li>}
