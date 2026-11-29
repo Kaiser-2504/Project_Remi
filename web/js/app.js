@@ -1661,6 +1661,9 @@ async function onLoggedIn(user){
   Sync.start();
   const first=!state.tasks.length&&!state.habits.length;
   if(first)alertUser('👋','Chào '+(nm()||'bạn')+', mình là Remi!','Thử tạo một nhắc hẹn đầu tiên nhé.');
+  // Đến từ trang Lịch/Thống kê khi chưa đăng nhập: quay lại đúng trang (chỉ nhận đích trong danh sách cho phép)
+  const back=RemiNext.fromSearch(location.search);
+  if(back)location.assign(back);
 }
 
 /* ---------- thông báo đẩy ---------- */

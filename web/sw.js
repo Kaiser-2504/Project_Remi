@@ -1,7 +1,7 @@
 /* Service worker của Remi: mở app khi mất mạng và nhận thông báo đẩy từ máy chủ. */
 'use strict';
 const CACHE = 'remi-v7';
-const SHELL = ['/', '/css/app.css', '/js/api.js', '/js/qty.js', '/js/prep.js', '/js/stats.js', '/js/kitchen.js', '/js/kitchen-ui.js', '/data/dishes.json', '/js/app.js', '/manifest.webmanifest', '/icons/icon.svg'];
+const SHELL = ['/', '/css/app.css', '/js/api.js', '/js/next-url.js', '/js/qty.js', '/js/prep.js', '/js/stats.js', '/js/kitchen.js', '/js/kitchen-ui.js', '/data/dishes.json', '/js/app.js', '/manifest.webmanifest', '/icons/icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));

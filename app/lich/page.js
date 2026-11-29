@@ -1,5 +1,6 @@
 // /lich?thang=YYYY-MM — lịch tháng đọc từ các bảng miền chuẩn hoá của người đang đăng nhập.
 import pages from '../../lib/pages.js';
+import nextUrl from '../../web/js/next-url.js';
 import { Page, currentUser, NeedLogin } from '../_components/Site.js';
 import { ACTIONS, BTN_GHOST, H1, MUTED, PAGE_HEAD } from '../_components/ui.js';
 
@@ -14,7 +15,7 @@ const AGENDA_ITEM = 'flex gap-2.5 border-b border-line py-2';
 export default async function LichPage({ searchParams }) {
   const sp = await searchParams;
   const { user, repo } = await currentUser();
-  if (!user) return <Page active="/lich"><NeedLogin what="Lịch" /></Page>;
+  if (!user) return <Page active="/lich"><NeedLogin what="Lịch" next={nextUrl.buildNext('/lich', sp)} /></Page>;
 
   const today = pages.todayVN();
   const state = await pages.loadState(repo, user.id);

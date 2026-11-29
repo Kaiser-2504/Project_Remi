@@ -1,5 +1,6 @@
 // /thong-ke?n=7|30 — thống kê thói quen và việc, đọc từ CSDL của người dùng đang đăng nhập.
 import pages from '../../lib/pages.js';
+import nextUrl from '../../web/js/next-url.js';
 import { Page, currentUser, NeedLogin } from '../_components/Site.js';
 import { ACTIONS, BTN, BTN_GHOST, CARD, GRID2, H1, H2, MUTED, PAGE_HEAD } from '../_components/ui.js';
 
@@ -18,7 +19,7 @@ const CHART = '[&_.axis]:stroke-line [&_rect]:fill-ai [&_svg]:h-auto [&_svg]:w-f
 export default async function ThongKePage({ searchParams }) {
   const sp = await searchParams;
   const { user, repo } = await currentUser();
-  if (!user) return <Page active="/thong-ke"><NeedLogin what="Thống kê" /></Page>;
+  if (!user) return <Page active="/thong-ke"><NeedLogin what="Thống kê" next={nextUrl.buildNext('/thong-ke', sp)} /></Page>;
 
   const state = await pages.loadState(repo, user.id);
   const s = pages.statsSummary(state, Number(sp?.n) === 30 ? 30 : 7, pages.todayVN());

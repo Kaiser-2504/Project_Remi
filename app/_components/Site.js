@@ -3,6 +3,7 @@
 import { cookies } from 'next/headers';
 import pages from '../../lib/pages.js';
 import auth from '../../lib/auth.js';
+import nextUrl from '../../web/js/next-url.js';
 import { BTN, CARD_BOX, H1 } from './ui.js';
 
 const LINKS = [
@@ -62,12 +63,13 @@ export async function currentUser() {
   return { user: await pages.userFromCookie(repo, token), repo };
 }
 
-export function NeedLogin({ what }) {
+/** next: đường dẫn của trang đang xem (đã qua nextUrl.buildNext) để quay lại đúng trang sau khi đăng nhập. */
+export function NeedLogin({ what, next }) {
   return (
     <section className={`${CARD_BOX} mx-auto my-10 max-w-[520px] text-center`}>
       <h1 className={H1}>Cần đăng nhập</h1>
-      <p className="my-4">Trang {what} đọc dữ liệu tài khoản của bạn. Hãy đăng nhập ở trang chính rồi quay lại.</p>
-      <a className={BTN} href="/">Đăng nhập</a>
+      <p className="my-4">Trang {what} đọc dữ liệu tài khoản của bạn. Đăng nhập ở trang chính, Remi sẽ đưa bạn quay lại đây.</p>
+      <a className={BTN} href={nextUrl.loginHref(next)}>Đăng nhập</a>
     </section>
   );
 }
