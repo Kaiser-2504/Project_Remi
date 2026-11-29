@@ -28,5 +28,5 @@ test('chân trang có kiểu riêng, vùng chạm tối thiểu 44px và xếp c
 });
 
 test('service worker nâng phiên bản bộ nhớ đệm khi đổi trang chính và CSS', () => {
-  assert.match(read('web', 'sw.js'), /const CACHE = 'remi-v8'/);
+  assert.match(read('web', 'sw.js'), /const CACHE = 'remi-v9'/);
 });
