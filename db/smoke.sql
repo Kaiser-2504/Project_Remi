@@ -21,13 +21,13 @@ do $$ begin
 end $$;
 
 -- CHECK: khoá lạc quan
-insert into remi.states (user_id, version, data) values ('11111111-1111-1111-1111-111111111111', 1, '{}');
+insert into remi.state_versions (user_id, version) values ('11111111-1111-1111-1111-111111111111', 1);
 do $$
 declare v int;
 begin
-  update remi.states set version = version + 1 where user_id='11111111-1111-1111-1111-111111111111' and version=1 returning version into v;
+  update remi.state_versions set version = version + 1 where user_id='11111111-1111-1111-1111-111111111111' and version=1 returning version into v;
   if v <> 2 then raise exception 'FAIL: ghi đúng base phải lên version 2, nhận %', v; end if;
-  update remi.states set version = version + 1 where user_id='11111111-1111-1111-1111-111111111111' and version=1 returning version into v;
+  update remi.state_versions set version = version + 1 where user_id='11111111-1111-1111-1111-111111111111' and version=1 returning version into v;
   if found then raise exception 'FAIL: ghi base cũ lẽ ra 0 dòng'; end if;
 end $$;
 

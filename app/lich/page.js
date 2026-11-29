@@ -1,4 +1,4 @@
-// /lich?thang=YYYY-MM — lịch tháng đọc từ CSDL (bảng remi.states) của người dùng đang đăng nhập.
+// /lich?thang=YYYY-MM — lịch tháng đọc từ các bảng miền chuẩn hoá của người đang đăng nhập.
 import pages from '../../lib/pages.js';
 import { Page, currentUser, NeedLogin } from '../_components/Site.js';
 import { ACTIONS, BTN_GHOST, H1, MUTED, PAGE_HEAD } from '../_components/ui.js';
