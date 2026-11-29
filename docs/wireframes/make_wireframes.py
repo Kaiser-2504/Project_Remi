@@ -14,6 +14,9 @@ OUT = Path(__file__).parent
 INK, MID, LIGHT, FILL, ACC = "#222", "#888", "#ccc", "#f2f2f2", "#5b6cff"
 FONT = 'font-family="Helvetica, Arial, sans-serif"'
 LINKS = ["Giới thiệu", "Liên hệ"]
+TOP_NAV = ["Ứng dụng", "Lịch", "Thống kê", "Giới thiệu", "Liên hệ"]
+TOP_KEYS = {"lich", "gioi-thieu", "lien-he"}  # trang Next.js: thanh điều hướng trên cùng, không có thanh bên
+TOP_NOTE = "Thanh điều hướng trên cùng (Ứng dụng, Lịch, Thống kê, Giới thiệu, Liên hệ) có ở mọi trang Next.js; chân trang có Góp ý."
 LINKS_NOTE = "Liên kết Giới thiệu và Liên hệ có ở mọi trang: thanh bên (máy tính), góc trên phải (điện thoại)."
 
 
@@ -290,6 +293,8 @@ def wrap(s, n):
 
 def mobile(key, title, fn, aside=True, label=None):
     label = label or title
+    if key in TOP_KEYS:
+        return mobile_top(key, title, fn, label)
     W, H = 740, 760
     fx, fy, fw, fh = 20, 20, 360, 720
     body, notes = fn(fx + 16, fy + 60, fw - 32)
@@ -313,6 +318,8 @@ def mobile(key, title, fn, aside=True, label=None):
 
 def desktop(key, title, fn, aside=True, label=None):
     label = label or title
+    if key in TOP_KEYS:
+        return desktop_top(key, title, fn, label)
     W, H = 1240, 720
     s = box(20, 20, 1200, 680, "#fff", INK, 10)
     s += f'<rect x="20" y="20" width="200" height="680" rx="10" fill="{FILL}"/>' + t(40, 60, "Remi", 20, ACC, "bold")
@@ -334,6 +341,48 @@ def desktop(key, title, fn, aside=True, label=None):
     else:
         s += annotations(860, 70, notes)
     s += t(20, 716, f"{label} · máy tính (≥ 1280px): thanh bên có chữ" + (", hai cột" if aside else ", một cột nội dung"), 12, MID)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H+10}" width="{W}" height="{H+10}"><rect width="100%" height="100%" fill="#fafafa"/>{s}</svg>'
+
+
+def mobile_top(key, title, fn, label):
+    """Trang Next.js trên điện thoại: logo và thanh điều hướng xuống dòng ở trên, không có thanh tab dưới."""
+    W, H = 740, 760
+    fx, fy, fw, fh = 20, 20, 360, 720
+    body, notes = fn(fx + 16, fy + 120, fw - 32)
+    notes = notes + [TOP_NOTE]
+    s = box(fx, fy, fw, fh, "#fff", INK, 28) + t(fx + 16, fy + 36, "Remi", 16, ACC, "bold")
+    xs = [fx + 16, fx + 92, fx + 150, fx + 226]  # hàng 1: 4 mục, hàng 2: mục còn lại
+    for i, n in enumerate(TOP_NAV):
+        on = n == title
+        x, yy = (xs[i], fy + 62) if i < 4 else (fx + 16, fy + 90)
+        s += t(x, yy, n, 11, ACC if on else MID, "bold" if on else "normal")
+    s += note(fx + 150, fy + 32, len(notes), "")
+    s += body
+    s += f'<line x1="{fx}" y1="{fy+fh-44}" x2="{fx+fw}" y2="{fy+fh-44}" stroke="{LIGHT}"/>' + t(fx + 16, fy + fh - 20, "Remi · Nhóm 2, lớp Basic 2", 10, MID) + t(fx + fw - 16, fy + fh - 20, "Góp ý", 10, ACC, anchor="end")
+    s += t(400, 40, label, 16, weight="bold") + t(400, 62, "Điện thoại (< 640px): một cột, thanh điều hướng trên cùng xuống dòng", 12, MID)
+    s += annotations(400, 100, notes)
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}"><rect width="100%" height="100%" fill="#fafafa"/>{s}</svg>'
+
+
+def desktop_top(key, title, fn, label):
+    """Trang Next.js trên máy tính: thanh điều hướng ngang ở trên, một cột nội dung, ghi chú bên phải."""
+    W, H = 1240, 720
+    s = box(20, 20, 1200, 680, "#fff", INK, 10) + t(44, 58, "Remi", 20, ACC, "bold")
+    x = 400
+    for n in TOP_NAV:
+        on = n == title
+        w = 14 + 9 * len(n)
+        if on:
+            s += box(x - 10, 38, w, 30, "#dfe3ff", FILL, 8)
+        s += t(x, 58, n, 13, ACC if on else MID, "bold" if on else "normal")
+        x += w + 12
+    s += f'<line x1="20" y1="80" x2="820" y2="80" stroke="{LIGHT}"/>'
+    body, notes = fn(60, 100, 720)
+    notes = notes + [TOP_NOTE]
+    s += body + note(380, 54, len(notes), "")
+    s += f'<line x1="20" y1="664" x2="820" y2="664" stroke="{LIGHT}"/>' + t(60, 686, "Remi · Nhóm 2, lớp Web Design and Development (Basic 2)", 11, MID) + t(780, 686, "Góp ý", 11, ACC, anchor="end")
+    s += f'<line x1="840" y1="40" x2="840" y2="680" stroke="{FILL}"/>' + annotations(860, 70, notes)
+    s += t(20, 716, f"{label} · máy tính (≥ 1280px): thanh điều hướng trên cùng, một cột nội dung", 12, MID)
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H+10}" width="{W}" height="{H+10}"><rect width="100%" height="100%" fill="#fafafa"/>{s}</svg>'
 
 
