@@ -11,9 +11,11 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Phông chữ và CSS của tab Lịch nạp không chặn hiển thị (mục 4a); noscript giữ bản chặn cho trình duyệt tắt JS -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <link rel="stylesheet" href="/css/app.css">
-<link rel="stylesheet" href="/css/cal-ui.css">
+<link rel="stylesheet" href="/css/cal-ui.css" media="print" onload="this.onload=null;this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="/css/cal-ui.css"></noscript>
 </head>
 <body>
 
@@ -71,7 +73,7 @@
   </main>
   </div>
   <aside class="col col-side">
-  <section class="sleep" id="sleep" aria-label="Trạng thái ngủ và thức dậy"><div class="sinfo"><b id="sl-t"></b><span id="sl-s"></span></div><div class="strack" id="sl-track" role="switch" aria-checked="false" tabindex="0" aria-label="Đã thức dậy"><div class="sthumb" id="sl-thumb">😴</div></div></section>
+  <section class="sleep" id="sleep" hidden aria-label="Trạng thái ngủ và thức dậy"><div class="sinfo"><b id="sl-t"></b><span id="sl-s"></span></div><div class="strack" id="sl-track" role="switch" aria-checked="false" tabindex="0" aria-label="Đã thức dậy"><div class="sthumb" id="sl-thumb">😴</div></div></section>
 
   <section class="quick" id="quick" aria-label="Tạo nhanh">
     <button class="qtile t-rem" type="button" data-new="reminder"><span class="qi">⏰</span><b>Đặt nhắc hẹn</b></button>
