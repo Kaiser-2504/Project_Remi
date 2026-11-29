@@ -1,6 +1,6 @@
 # Wireframe Remi
 
-Wireframe low-fi cho 5 màn chính, mỗi màn có 2 bản: **điện thoại** (dưới 640px, thanh điều hướng dưới) và **máy tính** (từ 1280px, thanh bên + cột phụ). Bản máy tính bảng nằm giữa hai bản này, xem bảng bố cục trong README gốc.
+Wireframe low-fi cho 5 màn chính và 3 trang phụ (Lịch tháng, Giới thiệu, Liên hệ), mỗi màn có 2 bản: **điện thoại** (dưới 640px, thanh điều hướng dưới) và **máy tính** (từ 1280px, thanh bên + cột phụ). Bản máy tính bảng nằm giữa hai bản này, xem bảng bố cục trong README gốc.
 
 Số màu cam trên hình ứng với *Ghi chú hành vi* bên cạnh.
 
@@ -11,6 +11,9 @@ Số màu cam trên hình ứng với *Ghi chú hành vi* bên cạnh.
 | Thói quen | ![](thoi-quen-mobile.svg) | ![](thoi-quen-desktop.svg) | `/?tab=habits` |
 | Bếp | ![](bep-mobile.svg) | ![](bep-desktop.svg) | `/?tab=kitchen` |
 | Thống kê | ![](thong-ke-mobile.svg) | ![](thong-ke-desktop.svg) | `/thong-ke` (trang Next.js) và `/?tab=stats` |
+| Lịch tháng | ![](lich-thang-mobile.svg) | ![](lich-thang-desktop.svg) | `/lich?thang=YYYY-MM` (trang Next.js) |
+| Giới thiệu | ![](gioi-thieu-mobile.svg) | ![](gioi-thieu-desktop.svg) | `/gioi-thieu` (trang Next.js) |
+| Liên hệ | ![](lien-he-mobile.svg) | ![](lien-he-desktop.svg) | `/lien-he` (trang Next.js + form) |
 
 ## Công cụ vẽ
 
@@ -46,3 +49,4 @@ Ngày duyệt: 26/11/2026. Kết quả: 5/5 màn đã duyệt, Lịch cần bổ
 | Lịch | Xem theo tuần, có nút Tuần/Ngày | Có thêm chế độ Tháng (mặc định), và trang Next.js `/lich` hiển thị tháng |
 | Thói quen, Bếp | Route dự kiến `/thoi-quen`, `/bep` | Là tab trong trang chính, mở thẳng bằng `/?tab=habits`, `/?tab=kitchen` |
 | Thống kê | Một màn trong app | Có thêm trang Next.js `/thong-ke` đọc từ CSDL |
+| Hôm nay (chân trang) | Chưa vẽ chân trang | Cuối trang chính có hai liên kết **Giới thiệu** và **Liên hệ** (`.sitefoot`); trên máy tính nằm dưới cột phụ. Wireframe 3 trang phụ mới thêm chưa qua vòng duyệt ở issue #22 |

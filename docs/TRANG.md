@@ -37,3 +37,5 @@ Công thức thống kê dùng chung `web/js/stats.js` với màn Thống kê tr
 ## Giao diện
 
 Bốn trang Next.js dùng Tailwind CSS, xem [TAILWIND.md](TAILWIND.md).
+
+Trang chính `/` có chân trang với liên kết tới `/gioi-thieu` và `/lien-he` (`web/index.html`, kiểu `.sitefoot` trong `web/css/app.css`); hai trang đó đã có menu chung nên đi lại được hai chiều.
