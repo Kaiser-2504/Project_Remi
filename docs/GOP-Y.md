@@ -27,13 +27,13 @@ Theo dõi ở issue [#31](https://github.com/Kaiser-2504/Project_Remi/issues/31)
 
 | STT | Nội dung góp ý | Quyết định | Lý do / Hướng xử lý | Tình trạng |
 |---|---|---|---|---|
-| 1 | Lịch trên mobile: chip việc thu thành vạch màu, ô ngày chưa có liên kết tới agenda của ngày; thiếu trạng thái trống. | Làm ngay | Thêm aria-label (ngày và số việc) cho từng ô ngày, liên kết tới agenda tương ứng; thêm empty state khi tháng chưa có việc. Kiểm tra ở 320px và 375px. | Chờ duyệt (PR #81) |
-| 2 | Sau đăng nhập, NeedLogin đưa về trang chủ, người dùng phải tự quay lại. | Làm ngay | Lưu đích nội bộ theo allowlist (/lich, /thong-ke), chặn chuyển hướng ra domain ngoài. | Chờ duyệt (PR #80) |
-| 3 | Form liên hệ chưa nói rõ mục đích dùng email. | Làm ngay | Thêm một câu ngắn đúng với cách nhóm thực sự xử lý dữ liệu, giữ nguyên hành vi hiện có của form. | Chờ duyệt (PR #78) |
+| 1 | Lịch trên mobile: chip việc thu thành vạch màu, ô ngày chưa có liên kết tới agenda của ngày; thiếu trạng thái trống. | Làm ngay | Thêm aria-label (ngày và số việc) cho từng ô ngày, liên kết tới agenda tương ứng; thêm empty state khi tháng chưa có việc. Kiểm tra ở 320px và 375px. | Đã xong (PR #81) |
+| 2 | Sau đăng nhập, NeedLogin đưa về trang chủ, người dùng phải tự quay lại. | Làm ngay | Lưu đích nội bộ theo allowlist (/lich, /thong-ke), chặn chuyển hướng ra domain ngoài. | Đã xong (PR #80) |
+| 3 | Form liên hệ chưa nói rõ mục đích dùng email. | Làm ngay | Thêm một câu ngắn đúng với cách nhóm thực sự xử lý dữ liệu, giữ nguyên hành vi hiện có của form. | Đã xong (PR #78) |
 
 ### Bảng 5b-3: Góp ý từ nhóm NoteSpace (Issue #74)
 
 | STT | Nội dung góp ý | Quyết định | Lý do / Hướng xử lý | Tình trạng |
 |---|---|---|---|---|
 | 1 | Nút Hoàn tác khi đánh dấu xong việc lặp lại. | Backlog | Cần lưu trạng thái trước khi chuyển lịch (ngày hẹn và các mục đã tích) và phải khớp với cơ chế gộp đồng bộ nhiều thiết bị (dấu thời gian u), nên cần thiết kế riêng. | Đang chờ |
-| 2 | Thông báo nhắc trước đếm cả mục đã tích, lệch với thẻ việc. | Làm ngay | Dùng cùng cách đếm như thẻ việc: chỉ đếm mục chưa tích, ghi tên mục còn thiếu. | Chờ duyệt (PR #79) |
+| 2 | Thông báo nhắc trước đếm cả mục đã tích, lệch với thẻ việc. | Làm ngay | Dùng cùng cách đếm như thẻ việc: chỉ đếm mục chưa tích, ghi tên mục còn thiếu. | Đã xong (PR #79) |
