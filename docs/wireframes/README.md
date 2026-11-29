@@ -15,6 +15,8 @@ Số màu cam trên hình ứng với *Ghi chú hành vi* bên cạnh.
 | Giới thiệu | ![](gioi-thieu-mobile.svg) | ![](gioi-thieu-desktop.svg) | `/gioi-thieu` (trang Next.js) |
 | Liên hệ | ![](lien-he-mobile.svg) | ![](lien-he-desktop.svg) | `/lien-he` (trang Next.js + form) |
 
+Các trang Next.js (`/lich`, `/gioi-thieu`, `/lien-he`) dùng thanh điều hướng ngang ở trên cùng (Ứng dụng, Lịch, Thống kê, Giới thiệu, Liên hệ), một cột nội dung và chân trang có liên kết Góp ý, giống bản chạy thật. Trên điện thoại thanh này xuống dòng và không có thanh tab dưới. Thanh bên (máy tính) và thanh tab dưới (điện thoại) chỉ còn ở ứng dụng chính `/`. Bản vẽ lịch tháng `lich-thang-*.svg` là bản sao của `lich-*.svg`.
+
 ## Công cụ vẽ
 
 Wireframe vẽ bằng mã: script Python `make_wireframes.py` sinh ra file SVG, không dùng Figma hay Adobe XD. Ưu điểm: sửa được qua PR như mã nguồn, xem lịch sử thay đổi trên GitHub. File gốc chính là script này.
