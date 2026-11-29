@@ -34,7 +34,7 @@ button{cursor:pointer}
 /* header */
 .top h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
 .top p{margin:4px 0 0;color:var(--muted);font-size:14px}
-.next{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.next{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted);min-height:21px}
 .next b{color:var(--ink);font-weight:600}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
 
@@ -239,7 +239,7 @@ input[type=time]{display:block;text-align:left;-webkit-appearance:none;appearanc
 .seg{display:flex;gap:6px;background:var(--bg);border-radius:14px;padding:4px}
 .seg button{flex:1;border:0;background:transparent;border-radius:11px;padding:10px 8px;font-weight:600;color:var(--muted)}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(19,26,46,.12)}
-.dl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px}
+.dl{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px;min-height:36px}
 .top .dl p{margin:0}
 .clock{font-variant-numeric:tabular-nums;font-weight:800;font-size:24px;letter-spacing:-.02em;color:var(--accent-text);white-space:nowrap}
 .clock small{font-size:14px;font-weight:600;color:var(--muted)}

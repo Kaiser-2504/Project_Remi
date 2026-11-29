@@ -26,6 +26,31 @@ Mở report: tải file `.html` về rồi mở bằng trình duyệt.
 | JavaScript không dùng | ~101 KiB | Tách hoặc nạp sau các phần không cần ngay |
 | FCP / TBT / CLS | 2.2 s / 70 ms / 0 | Đạt |
 
+## Đã sửa cho trang chủ (issue #92)
+
+Đo lại bằng Lighthouse 12, chế độ Navigation, giả lập điện thoại, trên bản chạy cục bộ (`server/index.js`, chưa đăng nhập). Số trên máy khác số trên Vercel (mạng và CPU khác), nên chỉ so **trước và sau** cùng một máy; chưa đo lại trên Vercel. Môi trường đo chặn Google Fonts nên phần phông chữ chưa được đo.
+
+| Chỉ số | Trước | Sau | Cách sửa |
+|---|---|---|---|
+| Performance | 84 | 94 đến 95 (hai lần đo) | |
+| CLS | 0.212 | 0.011 | Giữ sẵn chiều cao dòng ngày giờ (`.dl`) và dòng việc sắp tới (`.next`); thẻ ngủ (`#sleep`) ẩn sẵn trong HTML. Trước đó JS điền nội dung làm ô nhập dịch xuống |
+| Tài nguyên chặn hiển thị | 3 (phông Google, `cal-ui.css`, `app.css`) | 1 (`app.css`) | Phông nạp bằng `preload`, `cal-ui.css` nạp bằng `media="print"`; script ngoài `web/js/css-async.js` đổi sang `stylesheet` / `all` (không dùng `onload` nội tuyến vì CSP chỉ cho `script-src 'self'`); có `<noscript>` dự phòng |
+| TBT | 60 ms | 30 đến 40 ms | |
+| LCP | 2.9 s | 2.9 s | Chưa đổi: phần tử LCP là `<h1>`, còn chờ `app.css` (45 KB) |
+
+Còn lại: LCP trên Vercel (báo cáo gốc 5.9 s) cần đo lại sau khi merge; JavaScript không dùng (~101 KiB) chưa tách.
+
+## `/lich` và `/thong-ke` khi đã đăng nhập (đo cục bộ)
+
+Đo bằng Lighthouse 12, mobile, 3 lần mỗi trang, trên bản `next build` chạy với Postgres cục bộ có đủ migration 001–005. Tài khoản thử có 30 việc và 4 thói quen (40 ngày nhật ký). Lighthouse gửi cookie phiên nên URL cuối vẫn là `/lich`, `/thong-ke`, không bị chuyển về trang đăng nhập.
+
+| Trang | Điểm (3 lần) | LCP | CLS | TBT | FCP |
+|---|---|---|---|---|---|
+| `/lich` | 97 / 99 / 100 | 1.8–2.0 s | 0 | 60–180 ms | 0.8 s |
+| `/thong-ke` | 99 / 98 / 99 | 1.9 s | 0 | 80–140 ms | 0.8 s |
+
+Cả hai trang đạt mục tiêu và không có vấn đề cần sửa thêm. Hạn chế: số đo cục bộ không tính độ trễ mạng/CDN của Vercel, và phông Google không tải được trong môi trường đo. Bản trên Vercel nên đo lại theo mục dưới sau khi merge.
+
 ## Đo lại
 
 ```bash
