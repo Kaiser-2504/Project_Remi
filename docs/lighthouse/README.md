@@ -28,14 +28,14 @@ Mở report: tải file `.html` về rồi mở bằng trình duyệt.
 
 ## Đã sửa cho trang chủ (issue #92)
 
-Đo lại bằng Lighthouse 12, chế độ Navigation, giả lập điện thoại, trên bản chạy cục bộ (`server/index.js`, chưa đăng nhập). Số trên máy khác số trên Vercel (mạng và CPU khác), nên chỉ so **trước và sau** cùng một máy; chưa đo lại trên Vercel.
+Đo lại bằng Lighthouse 12, chế độ Navigation, giả lập điện thoại, trên bản chạy cục bộ (`server/index.js`, chưa đăng nhập). Số trên máy khác số trên Vercel (mạng và CPU khác), nên chỉ so **trước và sau** cùng một máy; chưa đo lại trên Vercel. Môi trường đo chặn Google Fonts nên phần phông chữ chưa được đo.
 
 | Chỉ số | Trước | Sau | Cách sửa |
 |---|---|---|---|
-| Performance | 84 | 95 | |
+| Performance | 84 | 94 đến 95 (hai lần đo) | |
 | CLS | 0.212 | 0.011 | Giữ sẵn chiều cao dòng ngày giờ (`.dl`) và dòng việc sắp tới (`.next`); thẻ ngủ (`#sleep`) ẩn sẵn trong HTML. Trước đó JS điền nội dung làm ô nhập dịch xuống |
-| Tài nguyên chặn hiển thị | 3 (phông Google, `cal-ui.css`, `app.css`) | 1 (`app.css`) | Phông nạp bằng `preload` rồi đổi `rel`, `cal-ui.css` nạp bằng `media="print"` rồi đổi; có `<noscript>` dự phòng |
-| TBT | 60 ms | 40 ms | |
+| Tài nguyên chặn hiển thị | 3 (phông Google, `cal-ui.css`, `app.css`) | 1 (`app.css`) | Phông nạp bằng `preload`, `cal-ui.css` nạp bằng `media="print"`; script ngoài `web/js/css-async.js` đổi sang `stylesheet` / `all` (không dùng `onload` nội tuyến vì CSP chỉ cho `script-src 'self'`); có `<noscript>` dự phòng |
+| TBT | 60 ms | 30 đến 40 ms | |
 | LCP | 2.9 s | 2.9 s | Chưa đổi: phần tử LCP là `<h1>`, còn chờ `app.css` (45 KB) |
 
 Còn lại: LCP trên Vercel (báo cáo gốc 5.9 s) cần đo lại sau khi merge; JavaScript không dùng (~101 KiB) chưa tách.
