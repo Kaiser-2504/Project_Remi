@@ -57,6 +57,38 @@ npm run test:e2e       # trình duyệt thật + máy chủ thật + "Anthropic"
 
 `npm run test:e2e` đi qua: đăng ký, AI tạo việc đi chợ, đồng bộ sang thiết bị thứ hai, sửa ngoại tuyến rồi gộp, xoá lan truyền, máy chủ đẩy thông báo đúng giờ, đăng xuất xoá dữ liệu trên máy.
 
+### Đo Lighthouse có đăng nhập (local)
+
+Điền `DATABASE_URL`, `DATABASE_URL_DIRECT` (cùng trỏ tới `remi_test` trên
+localhost), `LIGHTHOUSE_BASE_URL` (`http://localhost:3000`), `LIGHTHOUSE_LOGIN_PATH`,
+`LIGHTHOUSE_USERNAME` (email) và `LIGHTHOUSE_PASSWORD` trong `.env`. Không chia sẻ
+file `.env`. Trên DB, tạo role `anon` và `authenticated` như job `db` trong CI,
+rồi chạy migration bằng `npm.cmd run db:migrate`.
+
+Trên Windows PowerShell, dùng hai cửa sổ:
+
+```powershell
+# Cửa sổ 1: build và chạy production chỉ trên máy này
+$env:PORT = '3000'
+$env:COOKIE_SECURE = '0'
+npm.cmd run build
+npm.cmd start -- --hostname 127.0.0.1
+
+# Cửa sổ 2: tạo dữ liệu thử, rồi đo ba trang mobile ba lần
+$env:PUPPETEER_SKIP_DOWNLOAD = 'true'
+$env:NODE_ENV = 'development'
+npm.cmd run lighthouse:seed
+npm.cmd run lighthouse -- before
+# Sau khi tối ưu, chạy lại:
+npm.cmd run lighthouse -- after
+```
+
+Script seed từ chối môi trường khác `development` hoặc DB không phải localhost.
+Lighthouse chỉ đo mobile (390 × 844) tại `/`, `/lich`, `/thong-ke`; báo cáo JSON/HTML
+được lưu trong `docs/lighthouse/<giai-đoạn>/`. Cookie, header xác thực và mật khẩu
+được loại bỏ khỏi báo cáo. Chrome/Edge cài sẵn được tự tìm; nếu đặt ở vị trí khác,
+đặt `CHROME_PATH` trỏ tới file thực thi.
+
 ## Giao diện thích ứng theo màn hình
 
 Cùng một trang tự đổi bố cục theo chiều rộng và chiều cao màn hình (`web/css/app.css`, phần cuối file):
