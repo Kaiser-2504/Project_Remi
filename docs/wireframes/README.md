@@ -7,15 +7,14 @@ Số màu cam trên hình ứng với *Ghi chú hành vi* bên cạnh.
 | Màn | Điện thoại | Máy tính | Đường dẫn trong app |
 |---|---|---|---|
 | Hôm nay | ![](hom-nay-mobile.svg) | ![](hom-nay-desktop.svg) | `/` |
-| Lịch | ![](lich-mobile.svg) | ![](lich-desktop.svg) | `/lich` (trang Next.js) và `/?tab=cal` |
+| Lịch tháng | ![](lich-mobile.svg) | ![](lich-desktop.svg) | `/lich?thang=YYYY-MM` (trang Next.js) và `/?tab=cal` |
 | Thói quen | ![](thoi-quen-mobile.svg) | ![](thoi-quen-desktop.svg) | `/?tab=habits` |
 | Bếp | ![](bep-mobile.svg) | ![](bep-desktop.svg) | `/?tab=kitchen` |
 | Thống kê | ![](thong-ke-mobile.svg) | ![](thong-ke-desktop.svg) | `/thong-ke` (trang Next.js) và `/?tab=stats` |
-| Lịch tháng | ![](lich-thang-mobile.svg) | ![](lich-thang-desktop.svg) | `/lich?thang=YYYY-MM` (trang Next.js) |
 | Giới thiệu | ![](gioi-thieu-mobile.svg) | ![](gioi-thieu-desktop.svg) | `/gioi-thieu` (trang Next.js) |
 | Liên hệ | ![](lien-he-mobile.svg) | ![](lien-he-desktop.svg) | `/lien-he` (trang Next.js + form) |
 
-Các trang Next.js (`/lich`, `/gioi-thieu`, `/lien-he`) dùng thanh điều hướng ngang ở trên cùng (Ứng dụng, Lịch, Thống kê, Giới thiệu, Liên hệ), một cột nội dung và chân trang có liên kết Góp ý, giống bản chạy thật. Trên điện thoại thanh này xuống dòng và không có thanh tab dưới. Thanh bên (máy tính) và thanh tab dưới (điện thoại) chỉ còn ở ứng dụng chính `/`. Bản vẽ lịch tháng `lich-thang-*.svg` là bản sao của `lich-*.svg`.
+Các trang Next.js (`/lich`, `/gioi-thieu`, `/lien-he`) dùng thanh điều hướng ngang ở trên cùng (Ứng dụng, Lịch, Thống kê, Giới thiệu, Liên hệ), một cột nội dung và chân trang có liên kết Góp ý, giống bản chạy thật. Trên điện thoại thanh này xuống dòng và không có thanh tab dưới. Thanh bên (máy tính) và thanh tab dưới (điện thoại) chỉ còn ở ứng dụng chính `/`.
 
 ## Công cụ vẽ
 
