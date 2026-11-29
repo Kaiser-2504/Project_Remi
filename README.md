@@ -37,10 +37,12 @@ npm run dev            # mở http://localhost:3000
 - **Chọn ngày giờ bằng nút bấm**: ngày nhanh, giờ có nút + và −, giờ chọn nhanh, nhắc trước, lặp lại.
 - Danh sách đi chợ có gợi ý, tìm kiếm, định lượng chỉnh bằng nút và co giãn theo số người ăn.
 - Thanh ngủ và thức dậy, gọi dậy buổi sáng, thói quen theo ngày trong tuần, Lịch có ghi chú.
-- **Bếp** (nhóm B): thực đơn tuần 7 ngày x 3 bữa, gộp nguyên liệu cả tuần thành một danh sách đi chợ đã trừ đồ có sẵn, tủ đồ nhà có hạn dùng và nhắc trước khi hết hạn, gợi ý "hôm nay nấu gì" theo đồ trong tủ, món của riêng mình. Chi tiết ở `docs/NHOM-B-THUC-DON-TU-DO.md`.
+- **Bếp** (nhóm B): thực đơn tuần 7 ngày x 3 bữa, gộp nguyên liệu cả tuần thành một danh sách đi chợ đã trừ đồ có sẵn, tủ đồ nhà có hạn dùng và nhắc trước khi hết hạn, gợi ý "hôm nay nấu gì" theo đồ trong tủ, món của riêng mình. Trạng thái client dùng `state.kitchen`; máy chủ lưu vào các bảng PostgreSQL chuẩn hoá. Chi tiết ở `docs/NHOM-B-THUC-DON-TU-DO.md`.
 - Đồng bộ nhiều thiết bị, thông báo đẩy, cài như app, chạy tốt từ điện thoại tới máy tính.
 
 ## Kiểm thử
+
+**Bằng chứng test và responsive:** [Bảng test thủ công và ảnh 3 cỡ màn hình (điện thoại, tablet, máy tính)](docs/TEST-THU-CONG.md). Các bằng chứng khác: [Lighthouse](docs/lighthouse/README.md) · [Theo dõi và ghi lỗi](docs/THEO-DOI.md) · [Góp ý chéo](docs/GOP-Y.md).
 
 ```bash
 npm test               # bài test cho máy chủ và bộ tính định lượng, không cần mạng
@@ -92,8 +94,8 @@ Giao diện nằm ở `web/` và được chép sang `public/` lúc build (`scri
 ### Dữ liệu và đồng bộ
 
 - App lưu dữ liệu ngay trên máy (localStorage) nên dùng được khi mất mạng.
-- Mỗi người có **một tài liệu JSON** trên máy chủ (bảng `states`) kèm số phiên bản.
-- Khi lưu, app đẩy lên bằng `PUT /api/state` kèm `baseVersion`. Máy chủ từ chối (409) nếu phiên bản đã đổi, app tự **gộp** hai bản rồi đẩy lại.
+- Dữ liệu máy chủ là các bảng PostgreSQL chuẩn hoá (`tasks`, `habits`, `day_notes`, `pantry_items`, `recipes`, `meal_plans` và bảng con). `state_versions` chỉ giữ số phiên bản và metadata đồng bộ; không lưu snapshot JSON.
+- Giao diện gửi snapshot qua `PUT /api/state` kèm `baseVersion`; repo ghi trực tiếp các bảng miền trong một giao dịch. Khi xung đột (409), app tự **gộp** hai snapshot đã được dựng từ các bảng rồi đẩy lại.
 - Gộp theo từng mục: mỗi việc, thói quen, ghi chú ngày có dấu thời gian `u`; bản mới hơn thắng. Xoá được ghi bằng "bia mộ" để việc đã xoá không sống lại từ thiết bị khác.
 - Hạn chế đã biết: gộp theo mục, chưa theo từng trường. Hai máy sửa **cùng một việc** cùng lúc thì bản sửa sau thắng.
 
@@ -164,7 +166,7 @@ Repo này chạy được dưới **một ứng dụng Next.js duy nhất** trê
 
 Các bước:
 
-1. **Supabase:** chạy `npm run db:migrate` (đặt `DATABASE_URL_DIRECT` trong `.env`) để áp `db/migrations/001_init.sql` và `002_app.sql`. Kiểm tra bằng `npm run db:verify-rls` và `npm run db:smoke`.
+1. **Supabase:** chạy `npm run db:migrate` (đặt `DATABASE_URL_DIRECT` trong `.env`) để áp toàn bộ migration từ `001_init.sql` đến `005_normalized_source.sql`. Migration 005 chuyển dữ liệu cũ, kiểm tra số dòng rồi bỏ bảng snapshot/trigger. Kiểm tra bằng `npm run db:verify-rls` và `npm run db:smoke`.
 2. **Vercel:** Import repo, Framework Preset *Next.js* (đã có `vercel.json`). Thêm biến môi trường: `DATABASE_URL` (Transaction pooler, cổng 6543), `CRON_SECRET`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `ANTHROPIC_API_KEY`, và tuỳ chọn `AI_MODEL`, `AI_DAILY_LIMIT`, `ALLOW_REGISTRATION`. Đặt biến xong phải **Redeploy**.
 3. **Nhắc việc:** mở `db/cron.sql`, thay địa chỉ web và `CRON_SECRET`, chạy trong SQL Editor của Supabase. pg_cron gọi `/api/cron/dispatch` mỗi phút. Nếu Vercel bật Deployment Protection cho production thì pg_net sẽ bị chặn: tắt nó hoặc dùng tên miền riêng.
 4. **Thử:** `https://<app>.vercel.app/api/health?db=1` phải trả `{"ok":true,...,"db":true}`; đăng ký tài khoản, đăng nhập, bật thông báo, gọi thử nhập nhanh.
