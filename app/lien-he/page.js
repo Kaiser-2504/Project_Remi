@@ -11,6 +11,7 @@ const FIELD = 'mb-3.5 flex flex-col gap-1';
 const LABEL = 'text-[14px] font-semibold';
 const INPUT = 'min-h-11 rounded-xl border border-line bg-bg px-3 py-2.5 aria-[invalid=true]:border-bad';
 const ERR = 'min-h-[1em] text-[13px] text-bad';
+const NOTE = 'text-[13px] text-muted';
 
 export default function LienHePage() {
   return (
@@ -33,7 +34,8 @@ export default function LienHePage() {
           </div>
           <div className={FIELD}>
             <label className={LABEL} htmlFor="c-email">Email</label>
-            <input className={INPUT} id="c-email" name="email" type="email" autoComplete="email" maxLength={200} required aria-describedby="e-email" />
+            <input className={INPUT} id="c-email" name="email" type="email" autoComplete="email" maxLength={200} required aria-describedby="c-email-note e-email" />
+            <small className={NOTE} id="c-email-note">Email của bạn được lưu cùng lời nhắn để nhóm có thể trả lời. Nếu bạn đang đăng nhập, lời nhắn được gắn với tài khoản. Vui lòng không viết mật khẩu hay thông tin nhạy cảm vào nội dung.</small>
             <small className={ERR} id="e-email" role="alert"></small>
           </div>
           <div className={FIELD}>
