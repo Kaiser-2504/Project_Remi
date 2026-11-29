@@ -26,6 +26,24 @@ Mở report: tải file `.html` về rồi mở bằng trình duyệt.
 | JavaScript không dùng | ~101 KiB | Tách hoặc nạp sau các phần không cần ngay |
 | FCP / TBT / CLS | 2.2 s / 70 ms / 0 | Đạt |
 
+## Đã sửa cho trang chủ (issue #92)
+
+Đo lại bằng Lighthouse 12, chế độ Navigation, giả lập điện thoại, trên bản chạy cục bộ (`server/index.js`, chưa đăng nhập). Số trên máy khác số trên Vercel (mạng và CPU khác), nên chỉ so **trước và sau** cùng một máy; chưa đo lại trên Vercel.
+
+| Chỉ số | Trước | Sau | Cách sửa |
+|---|---|---|---|
+| Performance | 84 | 95 | |
+| CLS | 0.212 | 0.011 | Giữ sẵn chiều cao dòng ngày giờ (`.dl`) và dòng việc sắp tới (`.next`); thẻ ngủ (`#sleep`) ẩn sẵn trong HTML. Trước đó JS điền nội dung làm ô nhập dịch xuống |
+| Tài nguyên chặn hiển thị | 3 (phông Google, `cal-ui.css`, `app.css`) | 1 (`app.css`) | Phông nạp bằng `preload` rồi đổi `rel`, `cal-ui.css` nạp bằng `media="print"` rồi đổi; có `<noscript>` dự phòng |
+| TBT | 60 ms | 40 ms | |
+| LCP | 2.9 s | 2.9 s | Chưa đổi: phần tử LCP là `<h1>`, còn chờ `app.css` (45 KB) |
+
+Còn lại: LCP trên Vercel (báo cáo gốc 5.9 s) cần đo lại sau khi merge; JavaScript không dùng (~101 KiB) chưa tách.
+
+## Chưa làm
+
+`/lich` và `/thong-ke` khi đã đăng nhập chưa được đo lại (cần phiên đăng nhập thật trên Vercel). Cách đo: đăng nhập trong Chrome, mở DevTools, tab Lighthouse, bỏ chọn **Clear storage**, đo ở chế độ Navigation, rồi lưu report vào thư mục này.
+
 ## Đo lại
 
 ```bash
