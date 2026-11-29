@@ -40,9 +40,16 @@ Mở report: tải file `.html` về rồi mở bằng trình duyệt.
 
 Còn lại: LCP trên Vercel (báo cáo gốc 5.9 s) cần đo lại sau khi merge; JavaScript không dùng (~101 KiB) chưa tách.
 
-## Chưa làm
+## `/lich` và `/thong-ke` khi đã đăng nhập (đo cục bộ)
 
-`/lich` và `/thong-ke` khi đã đăng nhập chưa được đo lại (cần phiên đăng nhập thật trên Vercel). Cách đo: đăng nhập trong Chrome, mở DevTools, tab Lighthouse, bỏ chọn **Clear storage**, đo ở chế độ Navigation, rồi lưu report vào thư mục này.
+Đo bằng Lighthouse 12, mobile, 3 lần mỗi trang, trên bản `next build` chạy với Postgres cục bộ có đủ migration 001–005. Tài khoản thử có 30 việc và 4 thói quen (40 ngày nhật ký). Lighthouse gửi cookie phiên nên URL cuối vẫn là `/lich`, `/thong-ke`, không bị chuyển về trang đăng nhập.
+
+| Trang | Điểm (3 lần) | LCP | CLS | TBT | FCP |
+|---|---|---|---|---|---|
+| `/lich` | 97 / 99 / 100 | 1.8–2.0 s | 0 | 60–180 ms | 0.8 s |
+| `/thong-ke` | 99 / 98 / 99 | 1.9 s | 0 | 80–140 ms | 0.8 s |
+
+Cả hai trang đạt mục tiêu và không có vấn đề cần sửa thêm. Hạn chế: số đo cục bộ không tính độ trễ mạng/CDN của Vercel, và phông Google không tải được trong môi trường đo. Bản trên Vercel nên đo lại theo mục dưới sau khi merge.
 
 ## Đo lại
 
