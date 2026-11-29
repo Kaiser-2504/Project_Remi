@@ -19,3 +19,19 @@ Theo dõi ở issue [#31](https://github.com/Kaiser-2504/Project_Remi/issues/31)
 | 4 | Thanh điều hướng 6 tab bị chật; icon "Lịch" và "Sắp tới" bị trùng biểu tượng. | **Làm ngay** | Đổi icon tab "Sắp tới" sang hình đồng hồ (Clock) để phân biệt rõ ràng trên màn hình nhỏ. | Đã hoàn thành (PR #58) |
 | 5 | Thanh trượt Ngủ/Thức khó thao tác khi ngái ngủ; hướng kéo khó nhận biết. | **Backlog** | Cần thiết kế lại cơ chế chạm 1-tap kết hợp thông báo Toast; chuyển sang đợt cập nhật tính năng sau. | Đang chờ |
 | 6 | Tích hợp dữ liệu giờ ngủ/thức dậy vào tab Lịch để xem và chỉnh sửa lại. | **Backlog** | Cần cập nhật schema lưu trữ và truy vấn timeline sự kiện; chuyển sang đợt cập nhật sau. | Đang chờ |
+
+
+### Bảng 5b-2: Góp ý UI/UX từ nhóm NutriVN (Issue #76)
+
+| STT | Nội dung góp ý | Quyết định | Lý do / Hướng xử lý | Tình trạng |
+|---|---|---|---|---|
+| 1 | Lịch trên mobile: chip việc thu thành vạch màu, ô ngày chưa có liên kết tới agenda của ngày; thiếu trạng thái trống. | Làm ngay | Thêm aria-label (ngày và số việc) cho từng ô ngày, liên kết tới agenda tương ứng; thêm empty state khi tháng chưa có việc. Kiểm tra ở 320px và 375px. | Đang làm |
+| 2 | Sau đăng nhập, NeedLogin đưa về trang chủ, người dùng phải tự quay lại. | Làm ngay | Lưu đích nội bộ theo allowlist (/lich, /thong-ke), chặn chuyển hướng ra domain ngoài. | Đang làm |
+| 3 | Form liên hệ chưa nói rõ mục đích dùng email. | Làm ngay | Thêm một câu ngắn đúng với cách nhóm thực sự xử lý dữ liệu, giữ nguyên hành vi hiện có của form. | Đang làm |
+
+### Bảng 5b-3: Góp ý từ nhóm NoteSpace (Issue #74)
+
+| STT | Nội dung góp ý | Quyết định | Lý do / Hướng xử lý | Tình trạng |
+|---|---|---|---|---|
+| 1 | Nút Hoàn tác khi đánh dấu xong việc lặp lại. | Backlog | Cần lưu trạng thái trước khi chuyển lịch (ngày hẹn và các mục đã tích) và phải khớp với cơ chế gộp đồng bộ nhiều thiết bị (dấu thời gian u), nên cần thiết kế riêng. | Đang chờ |
+| 2 | Thông báo nhắc trước đếm cả mục đã tích, lệch với thẻ việc. | Làm ngay | Dùng cùng cách đếm như thẻ việc: chỉ đếm mục chưa tích, ghi tên mục còn thiếu. | Đang làm |
