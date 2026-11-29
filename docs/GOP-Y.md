@@ -8,6 +8,8 @@ Theo dõi ở issue [#31](https://github.com/Kaiser-2504/Project_Remi/issues/31)
 |---|---|---|---|---|---|
 | CaRảnh | [letuanlocc/basic_web](https://github.com/letuanlocc/basic_web) | [#77](https://github.com/letuanlocc/basic_web/issues/77) | @quangthong3005-ai | 26/11/2026 | Bản Next.js phụ thuộc bản triển khai thứ hai; các trang đều `'use client'`; thiếu trang Giới thiệu/Liên hệ; hai giao diện song song; chưa có video demo |
 | NutriVN | [Tl4826/Myproject](https://github.com/Tl4826/Myproject) | [#42](https://github.com/Tl4826/Myproject/issues/42) | @quangthong3005-ai | 26/11/2026 | README chưa khớp code (Next.js, API đăng nhập); CSDL MySQL và nhật ký lưu `localStorage`; bảng `meals` thiếu `user_id`; thiếu trang Giới thiệu/Liên hệ; backend nằm ở nhánh chưa gộp |
+| CaRảnh | [letuanlocc/basic_web](https://github.com/letuanlocc/basic_web) | [#112](https://github.com/letuanlocc/basic_web/issues/112) (UI/UX dùng thử) | @quangthong3005-ai | 29/11/2026 | Trang chủ hiện "0 việc" khi đang tải; ảnh đại diện thẻ việc chỉ hiện "["; "Địa điểm —" ở việc Online; nút ứng tuyển nằm cuối trang chi tiết; ô nhập lại mật khẩu trông như đã điền sẵn |
+| NutriVN | [Tl4826/Myproject](https://github.com/Tl4826/Myproject) | [#100](https://github.com/Tl4826/Myproject/issues/100) (UI/UX dùng thử) | @quangthong3005-ai | 29/11/2026 | Link Vercel cũ trả 404; header rớt dòng trên điện thoại; icon emoji; chữ gợi ý khó đọc; dòng chữ về cấu hình OAuth; trang Liên hệ chưa có form gửi thật |
 
 ### Bảng 5b: Tiếp nhận và xử lý góp ý UI/UX từ nhóm bạn (Issue #55)
 
