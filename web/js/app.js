@@ -293,8 +293,7 @@ function tick(){
     if(t.leadMin>0&&now>=lead&&now<due&&!state.fired[kl]){
       state.fired[kl]=1;changed=true;
       const mins=Math.max(1,Math.round((due-now)/60000));
-      const n=(t.checklist||[]).length;
-      alertUser(t.emoji,phrase('lead',t.title,leadText(mins)),(n?n+' mục cần chuẩn bị, mở thẻ để xem':'Lúc '+hm(due)));
+      alertUser(t.emoji,phrase('lead',t.title,leadText(mins)),RemiPrep.leadBody(t.checklist)||('Lúc '+hm(due)));
     }
     if(now>=due&&!state.fired[kd]){
       state.fired[kd]=1;changed=true;
@@ -1539,8 +1538,10 @@ function buildSchedule(){
     if(t.done||!t.when)return;
     let d=new Date(t.when);
     for(let i=0;i<60&&d.getTime()<end;i++){
-      const iso=d.toISOString(),n=(t.checklist||[]).length;
-      if(t.leadMin>0)add('t:'+t.id+':'+iso+':lead',d.getTime()-t.leadMin*60000,t.emoji+' '+phrase('lead',t.title,leadText(t.leadMin)),n?n+' mục cần chuẩn bị':'Lúc '+hm(d));
+      const iso=d.toISOString();
+      // Buổi lặp sau sẽ được đặt lại danh sách chuẩn bị khi xong buổi này, nên chỉ buổi đầu mới tính theo dấu tích hiện tại
+      const prep=RemiPrep.leadBody(t.checklist,{fresh:i>0});
+      if(t.leadMin>0)add('t:'+t.id+':'+iso+':lead',d.getTime()-t.leadMin*60000,t.emoji+' '+phrase('lead',t.title,leadText(t.leadMin)),prep||('Lúc '+hm(d)));
       add('t:'+t.id+':'+iso+':due',d.getTime(),t.emoji+' '+phrase('due',t.title),'Lúc '+hm(d));
       if(t.repeat==='none')break;
       d=new Date(d);d.setDate(d.getDate()+(t.repeat==='weekly'?7:1));
